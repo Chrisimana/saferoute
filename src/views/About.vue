@@ -4,7 +4,7 @@
 
       <!-- Hero -->
       <section class="about-hero">
-        <span class="about-logo" aria-hidden="true">🛡️</span>
+        <img :src="logo" class="about-logo" alt="" aria-hidden="true" />
         <h1 class="about-title">SafeRoute</h1>
         <p class="about-version">Versi 1.0.0</p>
         <p class="about-tagline">Platform kesiapsiagaan bencana berbasis web untuk masyarakat umum</p>
@@ -25,7 +25,6 @@
         <h2 class="section-title">Fitur Utama</h2>
         <div class="features-grid">
           <div v-for="feature in features" :key="feature.title" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">{{ feature.icon }}</span>
             <div>
               <p class="feature-title">{{ feature.title }}</p>
               <p class="feature-desc">{{ feature.desc }}</p>
@@ -39,7 +38,6 @@
         <h2 class="section-title">Teknologi yang Digunakan</h2>
         <div class="tech-grid">
           <div v-for="tech in techStack" :key="tech.name" class="tech-card">
-            <span class="tech-icon" aria-hidden="true">{{ tech.icon }}</span>
             <div>
               <p class="tech-name">{{ tech.name }}</p>
               <p class="tech-desc">{{ tech.desc }}</p>
@@ -53,7 +51,6 @@
         <h2 class="section-title">Sumber Data</h2>
         <div class="source-list">
           <div v-for="source in dataSources" :key="source.name" class="source-item">
-            <span class="source-icon" aria-hidden="true">{{ source.icon }}</span>
             <div>
               <p class="source-name">{{ source.name }}</p>
               <p class="source-desc">{{ source.desc }}</p>
@@ -73,7 +70,6 @@
       <!-- Link ke panduan -->
       <section class="about-section">
         <div class="cta-card">
-          <span aria-hidden="true">🛟</span>
           <div>
             <p class="cta-title">Butuh panduan keselamatan?</p>
             <p class="cta-desc">Lihat prosedur evakuasi, lokasi pengungsian, dan tips keselamatan bencana.</p>
@@ -87,28 +83,30 @@
 </template>
 
 <script setup>
+import logo from '@/assets/SafeRoute.png'
+
 const features = [
-  { icon: '🗺️', title: 'Peta Interaktif', desc: 'Visualisasi zona risiko dan titik evakuasi berbasis Leaflet.js' },
-  { icon: '🌤️', title: 'Cuaca Real-Time', desc: 'Data cuaca dan prakiraan 7 hari dari Open-Meteo API' },
-  { icon: '⚠️', title: 'Deteksi Risiko', desc: 'Kalkulasi risiko lokal otomatis berdasarkan curah hujan' },
-  { icon: '🚨', title: 'Notifikasi Darurat', desc: 'Peringatan browser otomatis saat risiko terdeteksi tinggi' },
-  { icon: '📊', title: 'Analitik Risiko', desc: 'Grafik tren curah hujan dan distribusi risiko historis' },
-  { icon: '🛟', title: 'Panduan Keselamatan', desc: 'Prosedur evakuasi, lokasi pengungsian, dan tips darurat' },
+  { title: 'Peta Interaktif', desc: 'Visualisasi zona risiko dan titik evakuasi berbasis Leaflet.js' },
+  { title: 'Cuaca Real-Time', desc: 'Data cuaca dan prakiraan 7 hari dari Open-Meteo API' },
+  { title: 'Deteksi Risiko', desc: 'Kalkulasi risiko lokal otomatis berdasarkan curah hujan' },
+  { title: 'Notifikasi Darurat', desc: 'Peringatan browser otomatis saat risiko terdeteksi tinggi' },
+  { title: 'Analitik Risiko', desc: 'Grafik tren curah hujan dan distribusi risiko historis' },
+  { title: 'Panduan Keselamatan', desc: 'Prosedur evakuasi, lokasi pengungsian, dan tips darurat' },
 ]
 
 const techStack = [
-  { icon: '💚', name: 'Vue.js 3', desc: 'Framework UI dengan Composition API' },
-  { icon: '🍍', name: 'Pinia', desc: 'State management ringan untuk Vue' },
-  { icon: '🗺️', name: 'Leaflet.js', desc: 'Library peta interaktif open-source' },
-  { icon: '📈', name: 'Chart.js', desc: 'Visualisasi grafik data analitik' },
-  { icon: '⚡', name: 'Vite', desc: 'Build tool modern yang cepat' },
-  { icon: '🧪', name: 'Vitest + fast-check', desc: 'Unit test dan property-based testing' },
+  { name: 'Vue.js 3', desc: 'Framework UI dengan Composition API' },
+  { name: 'Pinia', desc: 'State management ringan untuk Vue' },
+  { name: 'Leaflet.js', desc: 'Library peta interaktif open-source' },
+  { name: 'Chart.js', desc: 'Visualisasi grafik data analitik' },
+  { name: 'Vite', desc: 'Build tool modern yang cepat' },
+  { name: 'Vitest + fast-check', desc: 'Unit test dan property-based testing' },
 ]
 
 const dataSources = [
-  { icon: '🌦️', name: 'Open-Meteo', desc: 'Data cuaca real-time dan prakiraan gratis tanpa API key', url: 'https://open-meteo.com' },
-  { icon: '🗺️', name: 'OpenStreetMap', desc: 'Tile peta dunia open-source', url: 'https://www.openstreetmap.org' },
-  { icon: '🛣️', name: 'OSRM (via Leaflet Routing Machine)', desc: 'Kalkulasi rute evakuasi gratis', url: 'https://project-osrm.org' },
+  { name: 'Open-Meteo', desc: 'Data cuaca real-time dan prakiraan gratis tanpa API key', url: 'https://open-meteo.com' },
+  { name: 'OpenStreetMap', desc: 'Tile peta dunia open-source', url: 'https://www.openstreetmap.org' },
+  { name: 'OSRM (via Leaflet Routing Machine)', desc: 'Kalkulasi rute evakuasi gratis', url: 'https://project-osrm.org' },
 ]
 </script>
 
@@ -136,7 +134,7 @@ const dataSources = [
   box-shadow: 0 4px 16px rgba(13,71,161,0.25);
 }
 
-.about-logo { font-size: 3.5rem; display: block; margin-bottom: 0.5rem; }
+.about-logo { width: 3.5rem; height: 3.5rem; object-fit: contain; display: block; margin: 0 auto 0.5rem; }
 .about-title { font-size: 2rem; font-weight: 900; color: #fff; margin: 0 0 0.25rem; }
 .about-version { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin: 0 0 0.75rem; }
 .about-tagline { font-size: 0.95rem; color: rgba(255,255,255,0.85); margin: 0; max-width: 400px; margin: 0 auto; line-height: 1.5; }
@@ -181,7 +179,6 @@ const dataSources = [
   border: 1px solid #e2e8f0;
 }
 
-.feature-icon { font-size: 1.5rem; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
 .feature-title { font-size: 0.875rem; font-weight: 700; color: #1a202c; margin: 0 0 0.2rem; }
 .feature-desc { font-size: 0.8rem; color: #64748b; margin: 0; line-height: 1.4; }
 
@@ -203,7 +200,6 @@ const dataSources = [
   border: 1px solid #e2e8f0;
 }
 
-.tech-icon { font-size: 1.5rem; flex-shrink: 0; }
 .tech-name { font-size: 0.875rem; font-weight: 700; color: #1a202c; margin: 0 0 0.15rem; }
 .tech-desc { font-size: 0.78rem; color: #64748b; margin: 0; }
 
@@ -221,7 +217,6 @@ const dataSources = [
   border: 1px solid #e2e8f0;
 }
 
-.source-icon { font-size: 1.5rem; flex-shrink: 0; }
 .source-item > div { flex: 1; }
 .source-name { font-size: 0.875rem; font-weight: 700; color: #1a202c; margin: 0 0 0.15rem; }
 .source-desc { font-size: 0.78rem; color: #64748b; margin: 0; }

@@ -4,7 +4,6 @@ const evacuationProcedures = [
   {
     id: 'banjir',
     type: 'Banjir',
-    icon: '🌊',
     steps: [
       'Pantau informasi cuaca dan peringatan dini dari BMKG dan BPBD setempat.',
       'Matikan aliran listrik di rumah melalui MCB/sekring utama sebelum air masuk.',
@@ -19,7 +18,6 @@ const evacuationProcedures = [
   {
     id: 'gempa-bumi',
     type: 'Gempa Bumi',
-    icon: '🏔️',
     steps: [
       'Saat guncangan terjadi: berlindung di bawah meja kokoh atau di sudut dinding yang kuat.',
       'Lindungi kepala dan leher dengan tangan atau bantal jika tidak ada meja.',
@@ -35,7 +33,6 @@ const evacuationProcedures = [
   {
     id: 'tanah-longsor',
     type: 'Tanah Longsor',
-    icon: '⛰️',
     steps: [
       'Kenali tanda-tanda awal longsor: retakan tanah, suara gemuruh, air sungai tiba-tiba keruh.',
       'Segera evakuasi ke tempat yang lebih tinggi dan jauh dari lereng berbahaya.',
@@ -50,7 +47,6 @@ const evacuationProcedures = [
   {
     id: 'tsunami',
     type: 'Tsunami',
-    icon: '🌏',
     steps: [
       'Jika merasakan gempa kuat di dekat pantai, segera lari ke tempat tinggi tanpa menunggu peringatan.',
       'Jangan menunggu melihat gelombang — jika tanah bergetar kuat, itu sudah cukup sebagai tanda.',
@@ -66,7 +62,6 @@ const evacuationProcedures = [
   {
     id: 'kebakaran',
     type: 'Kebakaran',
-    icon: '🔥',
     steps: [
       'Segera aktifkan alarm kebakaran dan teriak "KEBAKARAN" untuk memperingatkan orang lain.',
       'Hubungi pemadam kebakaran di nomor 113 segera.',
@@ -82,7 +77,6 @@ const evacuationProcedures = [
   {
     id: 'gunung-berapi',
     type: 'Erupsi Gunung Berapi',
-    icon: '🌋',
     steps: [
       'Pantau status gunung berapi dari PVMBG (Pusat Vulkanologi dan Mitigasi Bencana Geologi).',
       'Jika status naik ke Level III (Siaga) atau IV (Awas), segera evakuasi dari radius bahaya.',
@@ -98,7 +92,6 @@ const evacuationProcedures = [
   {
     id: 'angin-puting-beliung',
     type: 'Angin Puting Beliung',
-    icon: '🌪️',
     steps: [
       'Pantau peringatan cuaca ekstrem dari BMKG melalui aplikasi atau radio.',
       'Segera masuk ke dalam bangunan kokoh — jauhi jendela dan pintu kaca.',
@@ -114,7 +107,6 @@ const evacuationProcedures = [
   {
     id: 'kekeringan',
     type: 'Kekeringan',
-    icon: '☀️',
     steps: [
       'Hemat penggunaan air bersih — prioritaskan untuk minum dan memasak.',
       'Tampung air hujan jika tersedia menggunakan wadah bersih.',

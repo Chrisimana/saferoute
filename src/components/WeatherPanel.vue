@@ -6,29 +6,25 @@
     </div>
 
     <div v-else-if="weatherStore.error && !weatherStore.currentWeather" class="panel-status panel-status--error" role="alert">
-      ⚠️ {{ weatherStore.error }}
+     {{ weatherStore.error }}
     </div>
 
     <template v-else-if="weatherStore.currentWeather">
-      <h2 class="panel-title">🌡️ Cuaca Terkini</h2>
+      <h2 class="panel-title">Cuaca Terkini</h2>
       <ul class="weather-grid" role="list">
         <li class="weather-item">
-          <span class="weather-item-icon" aria-hidden="true">🌡️</span>
           <span class="weather-item-label">Suhu</span>
           <span class="weather-item-value">{{ weatherStore.currentWeather.temperature }}°C</span>
         </li>
         <li class="weather-item">
-          <span class="weather-item-icon" aria-hidden="true">💧</span>
           <span class="weather-item-label">Kelembapan</span>
           <span class="weather-item-value">{{ weatherStore.currentWeather.humidity }}%</span>
         </li>
         <li class="weather-item">
-          <span class="weather-item-icon" aria-hidden="true">🌧️</span>
           <span class="weather-item-label">Curah Hujan</span>
           <span class="weather-item-value">{{ weatherStore.currentWeather.precipitation }} mm/jam</span>
         </li>
         <li class="weather-item">
-          <span class="weather-item-icon" aria-hidden="true">💨</span>
           <span class="weather-item-label">Kecepatan Angin</span>
           <span class="weather-item-value">{{ weatherStore.currentWeather.windSpeed }} km/jam</span>
         </li>
@@ -36,7 +32,7 @@
     </template>
 
     <div v-else class="panel-status" role="status">
-      📡 Data cuaca belum tersedia.
+      Data cuaca belum tersedia.
     </div>
   </div>
 </template>

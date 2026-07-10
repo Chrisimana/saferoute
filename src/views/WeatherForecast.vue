@@ -12,12 +12,9 @@
       <section class="weather-hero" :class="`weather-hero--${currentIcon}`" aria-label="Cuaca terkini">
         <div class="weather-hero-inner">
           <div class="hero-left">
-            <p class="hero-location">📍 Lokasi Anda</p>
+            <p class="hero-location">Lokasi Anda</p>
             <div class="hero-main">
               <span class="hero-temp">{{ weatherStore.currentWeather.temperature }}°C</span>
-              <span class="hero-icon" :aria-label="iconLabel(currentIcon)" role="img">
-                {{ iconEmoji(currentIcon) }}
-              </span>
             </div>
             <p class="hero-condition">{{ iconLabel(currentIcon) }}</p>
             <p class="hero-updated">Diperbarui: {{ formattedUpdated }}</p>
@@ -34,25 +31,21 @@
       <!-- 4 metric cards -->
       <div class="metrics-row">
         <div class="metric-card">
-          <span class="metric-icon" aria-hidden="true">🌡️</span>
           <span class="metric-label">Suhu</span>
           <span class="metric-value">{{ weatherStore.currentWeather.temperature }}°C</span>
           <span class="metric-sub">Terasa seperti {{ feelsLike }}°C</span>
         </div>
         <div class="metric-card">
-          <span class="metric-icon" aria-hidden="true">💧</span>
           <span class="metric-label">Kelembapan</span>
           <span class="metric-value">{{ weatherStore.currentWeather.humidity }}%</span>
           <span class="metric-sub">{{ humidityLabel }}</span>
         </div>
         <div class="metric-card">
-          <span class="metric-icon" aria-hidden="true">🌧️</span>
           <span class="metric-label">Curah Hujan</span>
           <span class="metric-value">{{ weatherStore.currentWeather.precipitation }} mm</span>
           <span class="metric-sub">per jam</span>
         </div>
         <div class="metric-card">
-          <span class="metric-icon" aria-hidden="true">💨</span>
           <span class="metric-label">Kecepatan Angin</span>
           <span class="metric-value">{{ weatherStore.currentWeather.windSpeed }} km/j</span>
           <span class="metric-sub">{{ windLabel }}</span>
@@ -85,12 +78,7 @@
             :class="day.riskLevel ? `forecast-card--${day.riskLevel.toLowerCase()}` : ''"
           >
             <time class="forecast-date" :datetime="day.date">{{ formatDate(day.date) }}</time>
-
-            <span
-              class="forecast-icon"
-              :aria-label="`Kondisi: ${iconLabel(day.weatherIcon)}`"
-              role="img"
-            >{{ iconEmoji(day.weatherIcon) }}</span>
+            <span class="forecast-condition">{{ iconLabel(day.weatherIcon) }}</span>
 
             <div class="forecast-temp" aria-label="Suhu">
               <span class="temp-max">{{ day.tempMax }}°</span>
@@ -99,7 +87,7 @@
             </div>
 
             <div class="forecast-precip" aria-label="Curah hujan">
-              💧 {{ day.precipitationSum }} mm
+              {{ day.precipitationSum }} mm
             </div>
 
             <span
@@ -113,14 +101,11 @@
 
       <!-- Tips cuaca -->
       <section class="tips-section" aria-label="Tips berdasarkan cuaca">
-        <h2 class="section-title">💡 Tips Hari Ini</h2>
+        <h2 class="section-title">Tips Hari Ini</h2>
         <div class="tips-grid">
           <div v-for="tip in weatherTips" :key="tip.title" class="tip-card">
-            <span class="tip-icon" aria-hidden="true">{{ tip.icon }}</span>
-            <div>
-              <p class="tip-title">{{ tip.title }}</p>
-              <p class="tip-desc">{{ tip.desc }}</p>
-            </div>
+            <p class="tip-title">{{ tip.title }}</p>
+            <p class="tip-desc">{{ tip.desc }}</p>
           </div>
         </div>
       </section>
@@ -128,7 +113,7 @@
 
     <!-- No data -->
     <div v-else class="status-card status-card--error" role="alert">
-      ⚠️ Prakiraan tidak tersedia saat ini. Pastikan izin lokasi telah diberikan.
+      Prakiraan tidak tersedia saat ini. Pastikan izin lokasi telah diberikan.
     </div>
   </div>
 </template>
@@ -203,9 +188,9 @@ const weekRiskSummary = computed(() => {
 
 const weekSummaryNote = computed(() => {
   const s = weekRiskSummary.value
-  if (s.Tinggi > 0) return `⚠️ ${s.Tinggi} hari berisiko tinggi dalam 7 hari ke depan. Tetap waspada.`
-  if (s.Sedang > 0) return `🟡 ${s.Sedang} hari berisiko sedang. Pantau kondisi cuaca secara berkala.`
-  return '✅ Kondisi aman sepanjang minggu ini. Tetap pantau perkembangan cuaca.'
+  if (s.Tinggi > 0) return `${s.Tinggi} hari berisiko tinggi dalam 7 hari ke depan. Tetap waspada.`
+  if (s.Sedang > 0) return `${s.Sedang} hari berisiko sedang. Pantau kondisi cuaca secara berkala.`
+  return 'Kondisi aman sepanjang minggu ini. Tetap pantau perkembangan cuaca.'
 })
 
 // ── Tips ──────────────────────────────────────────────────────────────────────
@@ -217,27 +202,27 @@ const weatherTips = computed(() => {
   if (!w) return tips
 
   if (w.precipitation > 10) {
-    tips.push({ icon: '☂️', title: 'Bawa Payung', desc: 'Curah hujan cukup tinggi hari ini.' })
-    tips.push({ icon: '🚗', title: 'Hati-hati Berkendara', desc: 'Jalan mungkin licin akibat hujan.' })
+    tips.push({ title: 'Bawa Payung', desc: 'Curah hujan cukup tinggi hari ini.' })
+    tips.push({ title: 'Hati-hati Berkendara', desc: 'Jalan mungkin licin akibat hujan.' })
   } else {
-    tips.push({ icon: '☀️', title: 'Cuaca Cerah', desc: 'Kondisi baik untuk beraktivitas di luar.' })
+    tips.push({ title: 'Cuaca Cerah', desc: 'Kondisi baik untuk beraktivitas di luar.' })
   }
 
   if (w.humidity > 80) {
-    tips.push({ icon: '💦', title: 'Kelembapan Tinggi', desc: 'Minum air lebih banyak dan hindari aktivitas berat.' })
+    tips.push({ title: 'Kelembapan Tinggi', desc: 'Minum air lebih banyak dan hindari aktivitas berat.' })
   }
 
   if (w.windSpeed > 40) {
-    tips.push({ icon: '🌬️', title: 'Angin Kencang', desc: 'Hindari berada di bawah pohon atau bangunan tidak kokoh.' })
+    tips.push({ title: 'Angin Kencang', desc: 'Hindari berada di bawah pohon atau bangunan tidak kokoh.' })
   }
 
   if (w.temperature > 35) {
-    tips.push({ icon: '🧴', title: 'Suhu Panas', desc: 'Gunakan tabir surya dan hindari paparan matahari langsung.' })
+    tips.push({ title: 'Suhu Panas', desc: 'Gunakan tabir surya dan hindari paparan matahari langsung.' })
   } else if (w.temperature < 20) {
-    tips.push({ icon: '🧥', title: 'Suhu Dingin', desc: 'Kenakan pakaian hangat saat keluar rumah.' })
+    tips.push({ title: 'Suhu Dingin', desc: 'Kenakan pakaian hangat saat keluar rumah.' })
   }
 
-  tips.push({ icon: '📱', title: 'Tetap Terhubung', desc: 'Pastikan ponsel terisi daya dan simpan nomor darurat.' })
+  tips.push({ title: 'Tetap Terhubung', desc: 'Pastikan ponsel terisi daya dan simpan nomor darurat.' })
 
   return tips
 })
@@ -250,10 +235,8 @@ function formatDate(dateStr) {
   })
 }
 
-const ICON_EMOJI = { cerah: '☀️', berawan: '⛅', hujan: '🌧️', badai: '⛈️' }
 const ICON_LABEL = { cerah: 'Cerah', berawan: 'Berawan', hujan: 'Hujan', badai: 'Badai' }
 
-function iconEmoji(icon) { return ICON_EMOJI[icon] ?? '⛅' }
 function iconLabel(icon) { return ICON_LABEL[icon] ?? 'Berawan' }
 
 const RISK_STYLES = {
@@ -339,8 +322,6 @@ function riskDotColor(level) {
   letter-spacing: -0.03em;
 }
 
-.hero-icon { font-size: 3rem; line-height: 1; }
-
 .hero-condition {
   font-size: 1.1rem;
   color: rgba(255,255,255,0.9);
@@ -399,7 +380,6 @@ function riskDotColor(level) {
   border: 1px solid #e2e8f0;
 }
 
-.metric-icon { font-size: 1.5rem; }
 .metric-label { font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 .metric-value { font-size: 1.6rem; font-weight: 900; color: #1a202c; }
 .metric-sub { font-size: 0.78rem; color: #94a3b8; }
@@ -504,7 +484,7 @@ function riskDotColor(level) {
 .forecast-card--tinggi { border-top-color: #b71c1c; }
 
 .forecast-date { font-size: 0.78rem; font-weight: 700; color: #475569; text-transform: capitalize; }
-.forecast-icon { font-size: 2.25rem; line-height: 1; }
+.forecast-condition { font-size: 0.78rem; color: #64748b; }
 
 .forecast-temp { display: flex; align-items: center; gap: 2px; font-size: 0.875rem; }
 .temp-max { font-weight: 800; color: #c62828; }
@@ -539,13 +519,12 @@ function riskDotColor(level) {
   border-radius: 14px;
   padding: 1rem 1.25rem;
   display: flex;
-  align-items: flex-start;
-  gap: 0.875rem;
+  flex-direction: column;
+  gap: 0.2rem;
   box-shadow: 0 1px 4px rgba(0,0,0,0.07);
   border: 1px solid #e2e8f0;
 }
 
-.tip-icon { font-size: 1.75rem; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
 .tip-title { font-size: 0.9rem; font-weight: 700; color: #1a202c; margin: 0 0 0.2rem; }
 .tip-desc { font-size: 0.82rem; color: #64748b; margin: 0; line-height: 1.4; }
 

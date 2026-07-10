@@ -105,7 +105,7 @@ export const useRiskStore = defineStore('risk', () => {
     if (newLevel === 'Tinggi') {
       NotificationHandler.sendIfNotDuplicate(
         'Tinggi',
-        '⚠️ Peringatan Risiko Tinggi',
+        'Peringatan Risiko Tinggi',
         'Risiko bencana di lokasi Anda terdeteksi TINGGI. Segera periksa jalur evakuasi.',
       )
       _startPolling()

@@ -2,7 +2,7 @@
   <nav class="navbar" role="navigation" aria-label="Navigasi utama">
     <div class="navbar-inner">
       <RouterLink to="/" class="navbar-brand" aria-label="SafeRoute - Beranda">
-        <span class="navbar-brand-icon" aria-hidden="true">🛡️</span>
+        <img :src="logo" class="navbar-brand-icon" alt="" aria-hidden="true" />
         <span class="navbar-brand-text">SafeRoute</span>
       </RouterLink>
 
@@ -15,7 +15,6 @@
             :active-class="link.exact ? '' : 'nav-link--active'"
             :exact-active-class="'nav-link--active'"
           >
-            <span class="nav-link-icon" aria-hidden="true">{{ link.icon }}</span>
             <span class="nav-link-label">{{ link.label }}</span>
           </RouterLink>
         </li>
@@ -46,7 +45,6 @@
         role="menuitem"
         @click="mobileOpen = false"
       >
-        <span aria-hidden="true">{{ link.icon }}</span>
         {{ link.label }}
       </RouterLink>
     </div>
@@ -55,16 +53,17 @@
 
 <script setup>
 import { ref } from 'vue'
+import logo from '../assets/SafeRoute.png'
 
 const mobileOpen = ref(false)
 
 const navLinks = [
-  { to: '/', label: 'Beranda', icon: '🏠', exact: true },
-  { to: '/map', label: 'Peta', icon: '🗺️' },
-  { to: '/weather', label: 'Cuaca', icon: '🌤️' },
-  { to: '/analytics', label: 'Analitik', icon: '📊' },
-  { to: '/safety', label: 'Keselamatan', icon: '🛟' },
-  { to: '/about', label: 'Tentang', icon: 'ℹ️' },
+  { to: '/', label: 'Beranda', exact: true },
+  { to: '/map', label: 'Peta' },
+  { to: '/weather', label: 'Cuaca' },
+  { to: '/analytics', label: 'Analitik' },
+  { to: '/safety', label: 'Keselamatan' },
+  { to: '/about', label: 'Tentang' },
 ]
 </script>
 
@@ -107,7 +106,7 @@ const navLinks = [
 
 .navbar-brand:hover { opacity: 0.85; }
 
-.navbar-brand-icon { font-size: 1.4rem; }
+.navbar-brand-icon { width: 1.4rem; height: 1.4rem; object-fit: contain; }
 
 .navbar-links {
   display: flex;
@@ -143,8 +142,6 @@ const navLinks = [
   color: #fff;
   font-weight: 700;
 }
-
-.nav-link-icon { font-size: 1rem; }
 
 /* Hamburger */
 .navbar-toggle {

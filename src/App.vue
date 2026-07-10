@@ -2,7 +2,7 @@
   <div id="app">
     <NavBar />
     <div v-if="isOffline" class="offline-banner" role="alert" aria-live="polite">
-      📡 Mode Offline — Menampilkan data terakhir
+      Mode Offline — Menampilkan data terakhir
     </div>
     <main class="main-content">
       <RouterView />
@@ -78,7 +78,7 @@ watch(() => riskStore.riskLevel, async (level) => {
     await NotificationHandler.requestPermission()
     NotificationHandler.sendIfNotDuplicate(
       'Tinggi',
-      '⚠️ Peringatan Risiko Tinggi',
+      'Peringatan Risiko Tinggi',
       'Risiko bencana di lokasi Anda terdeteksi TINGGI. Segera periksa jalur evakuasi.',
     )
   }

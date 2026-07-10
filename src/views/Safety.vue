@@ -4,7 +4,7 @@
 
       <!-- Header -->
       <header class="page-header">
-        <h1 class="page-title">🛟 Panduan Keselamatan</h1>
+        <h1 class="page-title">Panduan Keselamatan</h1>
         <p class="page-subtitle">Prosedur evakuasi, lokasi pengungsian, dan tips keselamatan bencana</p>
       </header>
 
@@ -19,7 +19,6 @@
           :aria-selected="activeTab === tab.id"
           role="tab"
         >
-          <span aria-hidden="true">{{ tab.icon }}</span>
           {{ tab.label }}
         </button>
       </nav>
@@ -33,7 +32,6 @@
             class="procedure-card"
           >
             <div class="card-header">
-              <span class="card-icon" aria-hidden="true">{{ procedure.icon }}</span>
               <h2 class="card-title">{{ procedure.type }}</h2>
             </div>
             <ol class="steps-list">
@@ -62,13 +60,12 @@
             :aria-label="`Lihat ${point.name} di peta`"
           >
             <div class="shelter-left">
-              <span class="shelter-icon" aria-hidden="true">🏠</span>
               <div class="shelter-details">
                 <strong class="shelter-name">{{ point.name }}</strong>
                 <span class="shelter-province">{{ point.province }}</span>
                 <span class="shelter-address">{{ point.address }}</span>
                 <span class="shelter-capacity">
-                  👥 Kapasitas: {{ point.capacity.toLocaleString('id-ID') }} orang
+                  Kapasitas: {{ point.capacity.toLocaleString('id-ID') }} orang
                 </span>
               </div>
             </div>
@@ -83,7 +80,6 @@
 
           <div class="tips-card">
             <div class="tips-header">
-              <span aria-hidden="true">🎒</span>
               <h2>Tas Darurat</h2>
             </div>
             <p class="tips-intro">Siapkan tas darurat yang mudah dijangkau berisi:</p>
@@ -103,7 +99,6 @@
 
           <div class="tips-card">
             <div class="tips-header">
-              <span aria-hidden="true">📞</span>
               <h2>Nomor Darurat</h2>
             </div>
             <div class="emergency-list">
@@ -125,11 +120,10 @@
         </div>
       </section>
 
-      <!-- ── Tab Komunikasi Keluarga ── -->
+      <!-- Tab Komunikasi Keluarga -->
       <section v-else-if="activeTab === 'komunikasi'" aria-label="Prosedur komunikasi keluarga">
         <div class="comm-card">
           <div class="tips-header">
-            <span aria-hidden="true">👨‍👩‍👧‍👦</span>
             <h2>Prosedur Komunikasi Keluarga</h2>
           </div>
           <ol class="steps-list steps-list--numbered">
@@ -160,10 +154,10 @@ const activeTab = ref('prosedur')
 const selectedProvince = ref('Semua')
 
 const tabs = [
-  { id: 'prosedur',    icon: '📋', label: 'Prosedur Evakuasi' },
-  { id: 'pengungsian', icon: '🏠', label: 'Lokasi Pengungsian' },
-  { id: 'tips',        icon: '💡', label: 'Tips Keselamatan' },
-  { id: 'komunikasi',  icon: '📡', label: 'Komunikasi Keluarga' },
+  { id: 'prosedur',    label: 'Prosedur Evakuasi' },
+  { id: 'pengungsian', label: 'Lokasi Pengungsian' },
+  { id: 'tips',        label: 'Tips Keselamatan' },
+  { id: 'komunikasi',  label: 'Komunikasi Keluarga' },
 ]
 
 const provinces = computed(() => {
@@ -269,7 +263,6 @@ function goToMap(point) {
   margin-bottom: 1rem;
 }
 
-.card-icon, .tips-header span { font-size: 1.75rem; line-height: 1; flex-shrink: 0; }
 
 .card-title, .tips-header h2 {
   font-size: 1rem;
@@ -360,7 +353,6 @@ function goToMap(point) {
 }
 
 .shelter-left { display: flex; align-items: flex-start; gap: 0.75rem; }
-.shelter-icon { font-size: 1.5rem; line-height: 1; flex-shrink: 0; margin-top: 0.1rem; }
 .shelter-details { display: flex; flex-direction: column; gap: 0.2rem; }
 .shelter-name { font-size: 0.95rem; font-weight: 700; color: #1a202c; }
 .shelter-province {

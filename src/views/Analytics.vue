@@ -1,12 +1,11 @@
 <template>
-  <!-- SafeRoute Analytics — Requirements: 6.1, 6.2, 6.4, 6.5, 6.6 -->
+  <!-- SafeRoute Analytics -->
   <div class="analytics-page">
     <div class="analytics-inner">
-      <h1 class="page-title">📊 Analitik Risiko</h1>
+      <h1 class="page-title">Analitik Risiko</h1>
 
       <!-- Empty state -->
       <div v-if="!hasData" class="empty-card" role="status">
-        <span aria-hidden="true">📭</span>
         <p>Belum ada data historis. Kunjungi kembali setelah beberapa saat.</p>
       </div>
 
@@ -14,17 +13,14 @@
         <!-- Stats row -->
         <section class="stats-grid" aria-label="Ringkasan statistik">
           <div class="stat-card">
-            <span class="stat-icon" aria-hidden="true">📈</span>
             <span class="stat-label">Rata-rata Risiko</span>
             <span class="stat-value">{{ avgRiskLabel }}</span>
           </div>
           <div class="stat-card stat-card--danger">
-            <span class="stat-icon" aria-hidden="true">🔴</span>
             <span class="stat-label">Kejadian Risiko Tinggi</span>
             <span class="stat-value">{{ stats.highRiskCount }}</span>
           </div>
           <div class="stat-card">
-            <span class="stat-icon" aria-hidden="true">🕐</span>
             <span class="stat-label">Terakhir Diperbarui</span>
             <span class="stat-value stat-value--sm">{{ formattedLastUpdated }}</span>
           </div>

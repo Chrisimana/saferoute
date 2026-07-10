@@ -2,7 +2,7 @@
   <div class="home">
     <EmergencyBanner />
 
-    <!-- ── Hero ── -->
+    <!-- Hero -->
     <section class="hero">
       <div class="hero-inner">
         <div class="hero-text">
@@ -10,15 +10,15 @@
             <span class="hero-badge">Platform Kesiapsiagaan Bencana</span>
           </div>
           <h1 class="hero-title">
-            <span aria-hidden="true">🛡️</span> SafeRoute
+            <img :src="logo" class="hero-logo" alt="" aria-hidden="true" /> SafeRoute
           </h1>
           <p class="hero-subtitle">
             Pantau risiko bencana secara real-time, temukan jalur evakuasi terdekat,
             dan lindungi diri serta keluarga Anda dari ancaman bencana alam.
           </p>
           <div class="hero-actions">
-            <RouterLink to="/map" class="btn-hero-primary">🗺️ Buka Peta</RouterLink>
-            <RouterLink to="/safety" class="btn-hero-secondary">🛟 Panduan Darurat</RouterLink>
+            <RouterLink to="/map" class="btn-hero-primary">Buka Peta</RouterLink>
+            <RouterLink to="/safety" class="btn-hero-secondary">Panduan Darurat</RouterLink>
           </div>
         </div>
 
@@ -27,14 +27,14 @@
           <div class="risk-card" aria-label="Status risiko lokal">
             <span class="card-label">Risiko Lokal</span>
             <RiskBadge :risk-level="riskStore.riskLevel" />
-            <p v-if="locationError" class="location-error" role="alert">⚠️ {{ locationError }}</p>
+            <p v-if="locationError" class="location-error" role="alert">{{ locationError }}</p>
             <p v-else-if="!riskStore.riskLevel" class="location-hint">Meminta izin lokasi...</p>
           </div>
           <div v-if="weatherStore.currentWeather" class="weather-snap" aria-label="Cuaca terkini">
             <span class="card-label">Cuaca Sekarang</span>
             <span class="weather-snap-temp">{{ weatherStore.currentWeather.temperature }}°C</span>
-            <span class="weather-snap-detail">💧 {{ weatherStore.currentWeather.precipitation }} mm/jam</span>
-            <span class="weather-snap-detail">💨 {{ weatherStore.currentWeather.windSpeed }} km/j</span>
+            <span class="weather-snap-detail">{{ weatherStore.currentWeather.precipitation }} mm/jam</span>
+            <span class="weather-snap-detail">{{ weatherStore.currentWeather.windSpeed }} km/j</span>
           </div>
         </div>
       </div>
@@ -42,7 +42,7 @@
 
     <div class="home-body">
 
-      <!-- ── Status bar ── -->
+      <!-- Status bar -->
       <section class="status-bar" aria-label="Status sistem">
         <div class="status-item">
           <span class="status-dot" :class="locationStore.coordinates ? 'dot--green' : 'dot--gray'"></span>
@@ -62,18 +62,17 @@
         </div>
       </section>
 
-      <!-- ── Weather panel ── -->
+      <!-- Weather panel -->
       <section aria-label="Informasi cuaca terkini">
         <WeatherPanel />
       </section>
 
-      <!-- ── Quick links ── -->
+      <!-- Quick links -->
       <nav aria-label="Tautan cepat fitur utama">
         <h2 class="section-title">Fitur Utama</h2>
         <ul class="quicklinks" role="list">
           <li v-for="link in quickLinks" :key="link.to">
             <RouterLink :to="link.to" class="quicklink-card" :aria-label="link.aria">
-              <span class="quicklink-icon" aria-hidden="true">{{ link.icon }}</span>
               <span class="quicklink-label">{{ link.label }}</span>
               <span class="quicklink-desc">{{ link.desc }}</span>
             </RouterLink>
@@ -81,12 +80,11 @@
         </ul>
       </nav>
 
-      <!-- ── Disaster awareness ── -->
+      <!-- Disaster awareness -->
       <section aria-label="Jenis bencana di Indonesia">
         <h2 class="section-title">Ancaman Bencana di Indonesia</h2>
         <div class="disaster-grid">
           <div v-for="d in disasters" :key="d.type" class="disaster-card" :style="{ borderTopColor: d.color }">
-            <span class="disaster-icon" aria-hidden="true">{{ d.icon }}</span>
             <div>
               <p class="disaster-type">{{ d.type }}</p>
               <p class="disaster-desc">{{ d.desc }}</p>
@@ -95,9 +93,9 @@
         </div>
       </section>
 
-      <!-- ── Emergency numbers ── -->
+      <!-- Emergency numbers -->
       <section aria-label="Nomor darurat penting">
-        <h2 class="section-title">📞 Nomor Darurat</h2>
+        <h2 class="section-title">Nomor Darurat</h2>
         <div class="emergency-grid">
           <a
             v-for="contact in emergencyContacts"
@@ -106,7 +104,6 @@
             class="emergency-card"
             :aria-label="`Hubungi ${contact.name} di nomor ${contact.number}`"
           >
-            <span class="emergency-icon" aria-hidden="true">{{ contact.icon }}</span>
             <div class="emergency-info">
               <span class="emergency-name">{{ contact.name }}</span>
               <span class="emergency-number">{{ contact.number }}</span>
@@ -115,22 +112,20 @@
         </div>
       </section>
 
-      <!-- ── Tips siaga ── -->
+      <!-- Tips siaga -->
       <section aria-label="Tips kesiapsiagaan">
-        <h2 class="section-title">💡 Tips Kesiapsiagaan</h2>
+        <h2 class="section-title">Tips Kesiapsiagaan</h2>
         <div class="tips-row">
           <div v-for="tip in prepTips" :key="tip.title" class="tip-card">
-            <span class="tip-icon" aria-hidden="true">{{ tip.icon }}</span>
             <p class="tip-title">{{ tip.title }}</p>
             <p class="tip-desc">{{ tip.desc }}</p>
           </div>
         </div>
       </section>
 
-      <!-- ── CTA banner ── -->
+      <!-- CTA banner -->
       <section class="cta-banner" aria-label="Ajakan bertindak">
         <div class="cta-content">
-          <span aria-hidden="true">🚨</span>
           <div>
             <p class="cta-title">Siap menghadapi bencana?</p>
             <p class="cta-sub">Pelajari prosedur evakuasi dan lokasi pengungsian terdekat sekarang.</p>
@@ -151,6 +146,7 @@ import { useLocationStore } from '@/stores/locationStore'
 import RiskBadge from '@/components/RiskBadge.vue'
 import WeatherPanel from '@/components/WeatherPanel.vue'
 import EmergencyBanner from '@/components/EmergencyBanner.vue'
+import logo from '@/assets/SafeRoute.png'
 
 const riskStore = useRiskStore()
 const weatherStore = useWeatherStore()
@@ -158,37 +154,37 @@ const locationStore = useLocationStore()
 const locationError = computed(() => locationStore.error)
 
 const quickLinks = [
-  { to: '/map',             icon: '🗺️', label: 'Peta Interaktif',     desc: 'Zona risiko & evakuasi',  aria: 'Buka peta interaktif' },
-  { to: '/weather',         icon: '🌤️', label: 'Prakiraan Cuaca',     desc: '7 hari ke depan',         aria: 'Lihat prakiraan cuaca' },
-  { to: '/analytics',       icon: '📊', label: 'Analitik Risiko',      desc: 'Tren & statistik',        aria: 'Lihat analitik risiko' },
-  { to: '/evacuation-route',icon: '🚨', label: 'Jalur Evakuasi',       desc: 'Rute tercepat',           aria: 'Lihat jalur evakuasi' },
-  { to: '/safety',          icon: '🛟', label: 'Panduan Keselamatan',  desc: 'Prosedur & tips',         aria: 'Panduan keselamatan' },
-  { to: '/about',           icon: 'ℹ️', label: 'Tentang Aplikasi',     desc: 'Info & teknologi',        aria: 'Tentang aplikasi' },
+  { to: '/map',             label: 'Peta Interaktif',     desc: 'Zona risiko & evakuasi',  aria: 'Buka peta interaktif' },
+  { to: '/weather',         label: 'Prakiraan Cuaca',     desc: '7 hari ke depan',         aria: 'Lihat prakiraan cuaca' },
+  { to: '/analytics',       label: 'Analitik Risiko',      desc: 'Tren & statistik',        aria: 'Lihat analitik risiko' },
+  { to: '/evacuation-route',label: 'Jalur Evakuasi',       desc: 'Rute tercepat',           aria: 'Lihat jalur evakuasi' },
+  { to: '/safety',          label: 'Panduan Keselamatan',  desc: 'Prosedur & tips',         aria: 'Panduan keselamatan' },
+  { to: '/about',           label: 'Tentang Aplikasi',     desc: 'Info & teknologi',        aria: 'Tentang aplikasi' },
 ]
 
 const disasters = [
-  { icon: '🌊', type: 'Banjir',           color: '#1565c0', desc: 'Bencana paling sering terjadi di Indonesia, terutama saat musim hujan.' },
-  { icon: '🏔️', type: 'Gempa Bumi',       color: '#b71c1c', desc: 'Indonesia berada di Cincin Api Pasifik, sangat rawan gempa bumi.' },
-  { icon: '🌋', type: 'Gunung Berapi',     color: '#e65100', desc: 'Indonesia memiliki 127 gunung berapi aktif, terbanyak di dunia.' },
-  { icon: '🌏', type: 'Tsunami',           color: '#0277bd', desc: 'Gempa bawah laut dapat memicu tsunami yang menghancurkan wilayah pesisir.' },
-  { icon: '⛰️', type: 'Tanah Longsor',    color: '#4e342e', desc: 'Curah hujan tinggi di daerah perbukitan memicu longsor yang mematikan.' },
-  { icon: '🌪️', type: 'Angin Puting Beliung', color: '#546e7a', desc: 'Angin kencang berputar yang dapat merusak bangunan dan infrastruktur.' },
+  { type: 'Banjir',           color: '#1565c0', desc: 'Bencana paling sering terjadi di Indonesia, terutama saat musim hujan.' },
+  { type: 'Gempa Bumi',       color: '#b71c1c', desc: 'Indonesia berada di Cincin Api Pasifik, sangat rawan gempa bumi.' },
+  { type: 'Gunung Berapi',     color: '#e65100', desc: 'Indonesia memiliki 127 gunung berapi aktif, terbanyak di dunia.' },
+  { type: 'Tsunami',           color: '#0277bd', desc: 'Gempa bawah laut dapat memicu tsunami yang menghancurkan wilayah pesisir.' },
+  { type: 'Tanah Longsor',    color: '#4e342e', desc: 'Curah hujan tinggi di daerah perbukitan memicu longsor yang mematikan.' },
+  { type: 'Angin Puting Beliung', color: '#546e7a', desc: 'Angin kencang berputar yang dapat merusak bangunan dan infrastruktur.' },
 ]
 
 const emergencyContacts = [
-  { icon: '🚔', name: 'Polisi',       number: '110' },
-  { icon: '🚑', name: 'Ambulans',     number: '119' },
-  { icon: '🚒', name: 'Damkar',       number: '113' },
-  { icon: '🆘', name: 'BNPB',         number: '117' },
-  { icon: '⛑️', name: 'Basarnas',     number: '115' },
-  { icon: '🏥', name: 'BPJS Kesehatan', number: '1500400' },
+  { name: 'Polisi',       number: '110' },
+  { name: 'Ambulans',     number: '119' },
+  { name: 'Damkar',       number: '113' },
+  { name: 'BNPB',         number: '117' },
+  { name: 'Basarnas',     number: '115' },
+  { name: 'BPJS Kesehatan', number: '1500400' },
 ]
 
 const prepTips = [
-  { icon: '🎒', title: 'Siapkan Tas Darurat', desc: 'Isi dengan air, makanan, obat, dokumen, dan senter. Simpan di tempat mudah dijangkau.' },
-  { icon: '📍', title: 'Kenali Jalur Evakuasi', desc: 'Pelajari rute evakuasi dari rumah, sekolah, dan tempat kerja Anda.' },
-  { icon: '📱', title: 'Simpan Nomor Darurat', desc: 'Catat nomor BPBD, polisi, dan rumah sakit terdekat di ponsel dan kertas.' },
-  { icon: '👨‍👩‍👧', title: 'Buat Rencana Keluarga', desc: 'Tentukan titik kumpul dan kontak penghubung jika keluarga terpisah saat bencana.' },
+  { title: 'Siapkan Tas Darurat', desc: 'Isi dengan air, makanan, obat, dokumen, dan senter. Simpan di tempat mudah dijangkau.' },
+  { title: 'Kenali Jalur Evakuasi', desc: 'Pelajari rute evakuasi dari rumah, sekolah, dan tempat kerja Anda.' },
+  { title: 'Simpan Nomor Darurat', desc: 'Catat nomor BPBD, polisi, dan rumah sakit terdekat di ponsel dan kertas.' },
+  { title: 'Buat Rencana Keluarga', desc: 'Tentukan titik kumpul dan kontak penghubung jika keluarga terpisah saat bencana.' },
 ]
 </script>
 
@@ -200,7 +196,7 @@ const prepTips = [
   background: #f0f4f8;
 }
 
-/* ── Hero ── */
+/* Hero */
 .hero {
   background: linear-gradient(135deg, #0d47a1 0%, #1565c0 55%, #1976d2 100%);
   color: #fff;
@@ -245,6 +241,13 @@ const prepTips = [
   font-weight: 600;
   color: rgba(255,255,255,0.9);
   letter-spacing: 0.03em;
+}
+
+.hero-logo {
+  width: clamp(2rem, 4.5vw, 2.8rem);
+  height: clamp(2rem, 4.5vw, 2.8rem);
+  object-fit: contain;
+  vertical-align: middle;
 }
 
 .hero-title {
@@ -353,7 +356,7 @@ const prepTips = [
 .location-error { font-size: 0.78rem; color: #ffcdd2; max-width: 180px; }
 .location-hint  { font-size: 0.78rem; color: rgba(255,255,255,0.55); }
 
-/* ── Body ── */
+/* Body */
 .home-body {
   max-width: 960px;
   margin: 0 auto;
@@ -371,7 +374,7 @@ const prepTips = [
   margin: 0 0 1rem;
 }
 
-/* ── Status bar ── */
+/* Status bar */
 .status-bar {
   background: #fff;
   border-radius: 12px;
@@ -402,7 +405,7 @@ const prepTips = [
 .dot--green { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
 .dot--gray  { background: #94a3b8; }
 
-/* ── Quick links ── */
+/* Quick links */
 .quicklinks {
   list-style: none;
   display: grid;
@@ -434,11 +437,10 @@ const prepTips = [
   outline: none;
 }
 
-.quicklink-icon { font-size: 2rem; line-height: 1; }
 .quicklink-label { font-size: 0.875rem; font-weight: 700; color: #1a202c; }
 .quicklink-desc  { font-size: 0.72rem; color: #64748b; }
 
-/* ── Disaster grid ── */
+/* Disaster grid */
 .disaster-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -457,11 +459,10 @@ const prepTips = [
   border-top: 4px solid transparent;
 }
 
-.disaster-icon { font-size: 1.75rem; flex-shrink: 0; line-height: 1; margin-top: 0.1rem; }
 .disaster-type { font-size: 0.9rem; font-weight: 700; color: #1a202c; margin: 0 0 0.25rem; }
 .disaster-desc { font-size: 0.8rem; color: #64748b; margin: 0; line-height: 1.45; }
 
-/* ── Emergency numbers ── */
+/* Emergency numbers */
 .emergency-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -489,12 +490,11 @@ const prepTips = [
   outline-offset: 2px;
 }
 
-.emergency-icon { font-size: 1.5rem; flex-shrink: 0; }
 .emergency-info { display: flex; flex-direction: column; gap: 0.1rem; }
 .emergency-name { font-size: 0.78rem; color: #64748b; font-weight: 500; }
 .emergency-number { font-size: 1rem; font-weight: 800; color: #b71c1c; }
 
-/* ── Tips ── */
+/* Tips */
 .tips-row {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -512,7 +512,6 @@ const prepTips = [
   gap: 0.5rem;
 }
 
-.tip-icon  { font-size: 1.75rem; line-height: 1; }
 .tip-title { font-size: 0.9rem; font-weight: 700; color: #1a202c; margin: 0; }
 .tip-desc  { font-size: 0.8rem; color: #64748b; margin: 0; line-height: 1.5; }
 
@@ -533,7 +532,6 @@ const prepTips = [
   color: #fff;
 }
 
-.cta-content > span { font-size: 2.5rem; flex-shrink: 0; }
 .cta-content > div { flex: 1; min-width: 180px; }
 .cta-title { font-size: 1rem; font-weight: 800; color: #fff; margin: 0 0 0.25rem; }
 .cta-sub   { font-size: 0.85rem; color: rgba(255,255,255,0.8); margin: 0; }

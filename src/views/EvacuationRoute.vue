@@ -1,35 +1,31 @@
 <template>
   <div class="evac-page">
     <div class="evac-inner">
-      <h1 class="page-title">🚨 Rute Evakuasi</h1>
+      <h1 class="page-title">Rute Evakuasi</h1>
 
       <div v-if="routeStore.routeError" class="alert-card alert-card--error" role="alert">
-        <span aria-hidden="true">⚠️</span>
         {{ routeStore.routeError }}
       </div>
 
       <div v-else-if="routeStore.activeRoute" class="route-card">
         <div class="route-stats">
           <div class="route-stat">
-            <span class="stat-icon" aria-hidden="true">📏</span>
             <span class="stat-value">{{ routeStore.activeRoute.distance.toFixed(1) }}</span>
             <span class="stat-unit">km</span>
             <span class="stat-label">Jarak</span>
           </div>
           <div class="route-divider" aria-hidden="true"></div>
           <div class="route-stat">
-            <span class="stat-icon" aria-hidden="true">⏱️</span>
             <span class="stat-value">{{ routeStore.activeRoute.duration }}</span>
             <span class="stat-unit">menit</span>
             <span class="stat-label">Estimasi Waktu</span>
           </div>
         </div>
         <p class="route-hint">Klik jalur alternatif pada peta untuk memperbarui rute.</p>
-        <RouterLink to="/map" class="btn-primary">🗺️ Lihat di Peta</RouterLink>
+        <RouterLink to="/map" class="btn-primary">Lihat di Peta</RouterLink>
       </div>
 
       <div v-else class="empty-card">
-        <span class="empty-icon" aria-hidden="true">🗺️</span>
         <p class="empty-title">Belum ada rute dipilih</p>
         <p class="empty-desc">Buka peta dan klik marker titik evakuasi untuk menghitung rute dari lokasi Anda.</p>
         <RouterLink to="/map" class="btn-primary">Buka Peta Interaktif</RouterLink>

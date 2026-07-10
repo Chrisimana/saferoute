@@ -1,7 +1,6 @@
 <template>
   <div class="not-found">
     <div class="not-found__content">
-      <span class="not-found__icon" aria-hidden="true">🗺️</span>
       <h1 class="not-found__code">404</h1>
       <p class="not-found__message">Halaman tidak ditemukan.</p>
       <p class="not-found__sub">Sepertinya rute yang kamu cari tidak ada.</p>
@@ -11,7 +10,6 @@
 </template>
 
 <script setup>
-// NotFound page 
 </script>
 
 <style scoped>

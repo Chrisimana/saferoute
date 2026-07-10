@@ -9,9 +9,7 @@
           :style="{ background: riskStore.riskColor }"
           role="img"
           :aria-label="`Tingkat risiko: ${riskStore.riskLevel}`"
-        >
-          <span class="risk-circle-icon" aria-hidden="true">{{ riskIcon }}</span>
-        </div>
+        ></div>
         <div class="risk-info">
           <span class="risk-level-label" :style="{ color: riskStore.riskColor }">
             {{ riskStore.riskLevel }}
@@ -21,7 +19,6 @@
       </div>
 
       <div v-else class="empty-card" role="status">
-        <span aria-hidden="true">📡</span>
         Data risiko belum tersedia. Pastikan izin lokasi telah diberikan.
       </div>
     </div>
@@ -33,12 +30,6 @@ import { computed } from 'vue'
 import { useRiskStore } from '@/stores/riskStore'
 
 const riskStore = useRiskStore()
-
-const riskIcon = computed(() => {
-  if (riskStore.riskLevel === 'Tinggi') return '🔴'
-  if (riskStore.riskLevel === 'Sedang') return '🟡'
-  return '🟢'
-})
 
 const riskDescription = computed(() => {
   if (riskStore.riskLevel === 'Tinggi') return 'Curah hujan sangat tinggi. Segera ambil tindakan evakuasi.'
@@ -90,8 +81,6 @@ const riskDescription = computed(() => {
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
-.risk-circle-icon { font-size: 2rem; }
-
 .risk-info { display: flex; flex-direction: column; gap: 0.5rem; }
 
 .risk-level-label {
@@ -120,5 +109,4 @@ const riskDescription = computed(() => {
   gap: 0.75rem;
 }
 
-.empty-card span { font-size: 2rem; }
 </style>

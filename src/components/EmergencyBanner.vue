@@ -8,7 +8,6 @@
   >
     <div class="banner-inner">
       <span class="banner-pulse" aria-hidden="true"></span>
-      <span class="banner-icon" aria-hidden="true">⚠️</span>
       <span class="banner-message">
         <strong>PERINGATAN DARURAT:</strong>
         Tingkat risiko bencana di lokasi Anda saat ini <strong>TINGGI</strong>.

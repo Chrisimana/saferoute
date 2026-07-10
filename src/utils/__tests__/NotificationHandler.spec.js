@@ -23,8 +23,8 @@ describe('NotificationHandler — Property 7: Notifikasi Darurat Dikirim Saat Ri
   it('send() dipanggil tepat satu kali saat riskLevel menjadi Tinggi dan izin diberikan', () => {
     fc.assert(
       fc.property(
-        fc.string({ minLength: 1, maxLength: 50 }),  // judul notifikasi
-        fc.string({ minLength: 1, maxLength: 200 }), // pesan notifikasi
+        fc.string({ minLength: 1, maxLength: 50 }), 
+        fc.string({ minLength: 1, maxLength: 200 }),
         (title, message) => {
           const NotificationSpy = vi.fn().mockImplementation(function (t, opts) {
             this.onclick = null

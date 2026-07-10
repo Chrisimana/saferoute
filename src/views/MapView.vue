@@ -57,7 +57,6 @@ const mapContext = { instance: null }
 provide('leafletMap', mapContext)
 
 onMounted(async () => {
-  // leaflet-routing-machine needs window.L before it loads
   window.L = L
   await import('leaflet-routing-machine')
 
