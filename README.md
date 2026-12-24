@@ -1,4 +1,4 @@
-# 🛡️ SafeRoute
+# SafeRoute
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📋 Deskripsi Proyek
+## Deskripsi Proyek
 
 **SafeRoute** adalah platform web interaktif berbasis Vue.js 3 yang membantu masyarakat umum menghadapi situasi bencana alam. Sistem ini menyediakan visualisasi zona aman dan rawan bencana, panduan jalur evakuasi tercepat, pemantauan cuaca dan risiko lokal secara real-time, serta notifikasi darurat otomatis melalui browser.
 
@@ -26,7 +26,7 @@ Proyek ini hadir untuk menjawab kebutuhan nyata masyarakat Indonesia yang tingga
 
 ---
 
-## 📑 Daftar Isi
+## Daftar Isi
 
 - [Demo](#-demo)
 - [Tampilan Aplikasi](#-tampilan-aplikasi)
@@ -39,16 +39,10 @@ Proyek ini hadir untuk menjawab kebutuhan nyata masyarakat Indonesia yang tingga
 - [Peran Developer](#-peran-developer)
 - [Pembelajaran dari Proyek](#-pembelajaran-dari-proyek-lessons-learned)
 - [Ucapan Terima Kasih](#-ucapan-terima-kasih)
-
+  
 ---
 
-## 🎮 Demo
-
-> Coming Soon
-
----
-
-## 📸 Tampilan Aplikasi
+## Tampilan Aplikasi
 
 ### Halaman Beranda
 
@@ -82,7 +76,7 @@ Proyek ini hadir untuk menjawab kebutuhan nyata masyarakat Indonesia yang tingga
 
 ---
 
-## 🎯 Latar Belakang
+## Latar Belakang
 
 Indonesia adalah salah satu negara paling rawan bencana di dunia. Berada di Cincin Api Pasifik, memiliki lebih dari 127 gunung berapi aktif, dan menghadapi ancaman banjir, tsunami, gempa bumi, serta cuaca ekstrem setiap tahunnya.
 
@@ -96,9 +90,9 @@ Kebutuhan yang melatarbelakangi proyek ini:
 
 ---
 
-## 🌟 Fitur Utama
+## Fitur Utama
 
-### 🗺️ Peta Interaktif Zona Risiko
+### Peta Interaktif Zona Risiko
 | Fitur | Deskripsi |
 |-------|-----------|
 | Visualisasi zona | Polygon GeoJSON berwarna sesuai tingkat risiko (hijau/kuning/merah) |
@@ -107,7 +101,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 | Routing evakuasi | Kalkulasi rute dari lokasi pengguna ke titik evakuasi terdekat |
 | Lokasi pengguna | Marker "you are here" otomatis mengikuti GPS pengguna |
 
-### 🌤️ Pemantauan Cuaca Real-time
+### Pemantauan Cuaca Real-time
 | Fitur | Deskripsi |
 |-------|-----------|
 | Cuaca terkini | Suhu, kelembapan, curah hujan, kecepatan angin |
@@ -116,26 +110,26 @@ Kebutuhan yang melatarbelakangi proyek ini:
 | Tips dinamis | Saran aktivitas berdasarkan kondisi cuaca aktual |
 | Auto-retry | Percobaan ulang otomatis setelah 60 detik jika API gagal |
 
-### ⚠️ Deteksi Risiko Lokal
+### Deteksi Risiko Lokal
 | Level | Kondisi |
 |-------|---------|
 | 🟢 Rendah | Curah hujan < 10 mm/jam |
 | 🟡 Sedang | Curah hujan 10–30 mm/jam |
 | 🔴 Tinggi | Curah hujan > 30 mm/jam |
 
-### 🔔 Notifikasi Darurat
+### Notifikasi Darurat
 - Push notification browser otomatis saat risiko berubah ke **Tinggi**
 - Banner peringatan in-app terlepas dari status izin notifikasi
 - Pencegahan notifikasi duplikat dalam rentang < 10 menit
 - Polling pembaruan cuaca setiap 5 menit saat risiko tinggi
 
-### 📊 Analitik Risiko
+### Analitik Risiko
 - Line chart curah hujan 24 jam terakhir
 - Bar chart distribusi tingkat risiko historis
 - Statistik: rata-rata risiko, kejadian risiko tinggi, waktu terakhir diperbarui
 - Data tersimpan di localStorage tanpa memerlukan backend
 
-### 🛟 Panduan Keselamatan
+### Panduan Keselamatan
 - Prosedur evakuasi untuk 8 jenis bencana (Banjir, Gempa, Tsunami, Kebakaran, Gunung Berapi, Longsor, Puting Beliung, Kekeringan)
 - 80+ lokasi pengungsian resmi di seluruh 38 provinsi Indonesia
 - Filter lokasi pengungsian per provinsi
@@ -143,7 +137,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 ### Core Technologies
 | Teknologi | Versi | Fungsi |
@@ -179,13 +173,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 
 ---
 
-## 🏗️ Arsitektur
-
-SafeRoute menggunakan arsitektur **Single Page Application (SPA)** berbasis Vue.js 3 dengan Composition API. Semua logika berjalan di sisi klien tanpa backend server.
-
----
-
-## 📁 Struktur Proyek
+## Struktur Proyek
 
 ```
 saferoute/
@@ -250,7 +238,7 @@ saferoute/
 
 ---
 
-## 🎮 Cara Penggunaan
+## Cara Penggunaan
 
 ### 1. Pertama Kali Membuka Aplikasi
 Saat pertama kali membuka, browser akan meminta izin akses lokasi. Klik **Izinkan** untuk deteksi GPS otomatis. Aplikasi akan langsung mengambil data cuaca dan menghitung tingkat risiko di lokasi Anda.
@@ -283,101 +271,7 @@ Saat pertama kali membuka, browser akan meminta izin akses lokasi. Klik **Izinka
 
 ---
 
-## 👨‍💻 Peran Developer
-
-Proyek ini dikembangkan secara mandiri sebagai proyek portofolio untuk mendemonstrasikan kemampuan pengembangan aplikasi web modern dengan Vue.js 3.
-
-| Area | Kontribusi |
-|------|------------|
-| **Arsitektur** | Merancang alur data dari lokasi → cuaca → risiko → notifikasi → persistensi |
-| **UI/UX** | Desain antarmuka responsif dengan tema biru konsisten dan aksesibilitas WCAG |
-| **Peta Interaktif** | Integrasi Leaflet dengan GeoJSON, marker dinamis, routing, dan "you are here" |
-| **Mesin Risiko** | Rule-based risk engine berdasarkan threshold curah hujan |
-| **State Management** | Implementasi Pinia stores dengan reactive watchers dan localStorage |
-| **Notifikasi** | Browser Notification API dengan pencegahan duplikat dan polling otomatis |
-| **Analitik** | Chart.js line chart dan bar chart dengan data dari localStorage |
-| **Panduan Keselamatan** | Data 80+ titik evakuasi 38 provinsi dan 8 prosedur bencana |
-| **Testing** | 34 unit test dan property-based test dengan fast-check (18 properties) |
-
----
-
-## 📚 Pembelajaran dari Proyek (Lessons Learned)
-
-### 1. Vue.js 3 Composition API
-
-```javascript
-// Composable yang reusable dan testable
-export function useRiskCalculator() {
-  const riskLevel = ref(null)
-  const riskColor = ref(null)
-
-  function calculateRisk(weatherData) {
-    const { precipitation } = weatherData
-    if (precipitation < 10) return 'Rendah'
-    if (precipitation <= 30) return 'Sedang'
-    return 'Tinggi'
-  }
-
-  return { riskLevel, riskColor, calculateRisk }
-}
-```
-
-### 2. Pinia untuk State Management Reaktif
-
-```javascript
-// Watch antar store untuk alur data otomatis
-watch(() => weatherStore.currentWeather, (weather) => {
-  if (weather) riskStore.setRisk(computeRisk(weather))
-})
-```
-
-### 3. Leaflet dengan ES Module (UMD workaround)
-
-```javascript
-// leaflet-routing-machine butuh L sebagai global
-import L from 'leaflet'
-if (typeof window !== 'undefined') window.L = L
-import 'leaflet-routing-machine'
-```
-
-### 4. Property-Based Testing dengan fast-check
-
-```javascript
-// Menguji properti yang harus berlaku untuk semua input valid
-test('kalkulasi risiko sesuai threshold', () => {
-  fc.assert(
-    fc.property(fc.float({ min: 0, max: 200 }), (precipitation) => {
-      const result = calculateRisk({ precipitation })
-      if (precipitation < 10) return result === 'Rendah'
-      if (precipitation <= 30) return result === 'Sedang'
-      return result === 'Tinggi'
-    }),
-    { numRuns: 100 }
-  )
-})
-```
-
-### 5. Leaflet `invalidateSize` untuk Rendering yang Benar
-
-```javascript
-// Peta terpotong jika container belum punya dimensi final
-nextTick(() => { mapInstance.invalidateSize() })
-setTimeout(() => { mapInstance.invalidateSize() }, 300)
-```
-
-### 6. localStorage Round-trip untuk Persistensi
-
-```javascript
-// Simpan dan baca data historis tanpa backend
-function saveRecord(record) {
-  history.value.push(record)
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(history.value))
-}
-```
-
----
-
-## 🙏 Ucapan Terima Kasih
+## Ucapan Terima Kasih
 
 ### API & Data
 - [**Open-Meteo**](https://open-meteo.com/) — API cuaca real-time gratis dan open-source tanpa API key
